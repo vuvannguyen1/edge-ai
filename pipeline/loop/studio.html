@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OV7670 Studio</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --fg:#1d2330; --mute:#667085; --line:#d9dde3; --acc:#1f6feb; --ok:#16a34a; --err:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:1500px; margin:0 auto; padding:16px; display:grid; gap:16px; grid-template-columns:minmax(0, 680px) minmax(0, 1fr); }
+  @media (max-width:1100px) { main { grid-template-columns:1fr; } }
+  h1 { font-size:18px; margin:0; grid-column:1/-1; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); margin:0 0 10px; }
+  canvas { width:100%; max-width:640px; aspect-ratio:4/3; background:#e9ecf0; border-radius:6px; cursor:crosshair; display:block; }
+  button { padding:7px 14px; border:0; border-radius:6px; background:var(--acc); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--acc); border:1px solid var(--line); }
+  button:disabled { opacity:.45; cursor:default; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+  .cls button { padding:5px 9px; font-weight:500; border:2px solid transparent; }
+  .cls button.on { border-color:#1d2330; }
+  input[type=text], input[type=number], select { padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .msg { color:var(--mute); min-height:1.4em; }
+  .err { color:var(--err); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { text-align:left; padding:6px; border-bottom:1px solid var(--line); }
+  th { color:var(--mute); font-weight:500; }
+  pre { background:#0f172a; color:#e2e8f0; padding:10px; border-radius:6px; font-size:12px; max-height:220px; overflow:auto; white-space:pre-wrap; }
+  img.stream { width:100%; max-width:480px; border-radius:6px; background:#e9ecf0; aspect-ratio:4/3; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; font-size:12px; }
+  .up { color:var(--ok); font-weight:600; } .down { color:var(--err); font-weight:600; }
+  tr.using td { background:#ecfdf3; }
+  tr.using td:first-child { box-shadow:inset 3px 0 0 var(--ok); font-weight:600; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:var(--ok); color:#fff; font-size:12px; font-weight:600; white-space:nowrap; }
+  .boardNow { font-weight:600; color:var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>OV7670 Studio · chụp → sửa nhãn → train → cập nhật trọng số</h1>
+
+  <section>
+    <h2>Ảnh &amp; nhãn</h2>
+    <canvas id="cv" width="640" height="480"></canvas>
+    <div class="row cls" id="cls"></div>
+    <div class="row">
+      <button id="cap">Chụp + detect <kbd>C</kbd></button>
+      <button id="save" disabled>Lưu nhãn <kbd>S</kbd></button>
+      <button id="skip" class="ghost" disabled>Bỏ ảnh <kbd>X</kbd></button>
+      <button id="del" class="ghost" disabled>Xóa box <kbd>Del</kbd></button>
+      <label><input type="checkbox" id="auto" checked> tự chụp tiếp sau khi lưu</label>
+    </div>
+    <div class="row">
+      Lưu vào
+      <select id="split" title="Valid = ảnh chỉ chứa VẬT GIỮ RIÊNG (không bao giờ chụp vật đó cho train) -> đo đúng khả năng nhận vật lạ">
+        <option value="train">Train</option>
+        <option value="valid">Valid (vật giữ riêng)</option>
+      </select>
+      <kbd>V</kbd>
+      Vật trong ảnh <input type="text" id="tag" size="26" placeholder="vd: chai_aqua, coc_su_trang">
+      <span class="msg" id="splitWarn"></span>
+    </div>
+    <div class="msg" id="msg">Vẽ box: kéo chuột trên vùng trống. Chọn box: bấm vào nó, kéo để di chuyển, kéo góc để đổi kích thước.
+      Đổi lớp: phím <kbd>1</kbd>–<kbd>7</kbd> hoặc bấm nút lớp. Box dự đoán sai thì xóa, sót thì vẽ thêm.</div>
+  </section>
+
+  <section>
+    <h2>Board</h2>
+    <div class="row">
+      <input type="text" id="board" size="28" placeholder="http://192.168.1.x">
+      <button id="setBoard" class="ghost">Đặt</button>
+      <span class="msg" id="boardModel"></span>
+    </div>
+    <img class="stream" id="stream" alt="Stream camera của board">
+    <h2 style="margin-top:14px">Dữ liệu &amp; train</h2>
+    <div class="msg" id="saved"></div>
+    <div class="row">
+      Epoch <input type="number" id="epochs" value="20" min="1" max="200" style="width:70px">
+      <span title="loss = (1-w)·L(ảnh thực) + w·L(ảnh render BTC); 0 = chỉ ảnh thực">Trọng số ảnh BTC</span>
+      <input type="number" id="btcw" value="0.3" min="0" max="0.9" step="0.05" style="width:70px">
+      <button id="train">Train vòng mới</button>
+      <span class="msg" id="trainMsg"></span>
+    </div>
+    <pre id="log">–</pre>
+    <table>
+      <thead><tr><th>Vòng</th><th>Ảnh OV (train/valid)</th><th>mAP50 OV valid: cũ → mới</th><th>Đếm đúng: cũ → mới</th><th></th></tr></thead>
+      <tbody id="rounds"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const NAMES = ['bottle','cup','phone','book','mouse','box','toy_car'];
+const COLORS = ['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#0ea5b7','#f032e6'];
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d'), CW = cv.width, CH = cv.height;
+let cur = null, img = null, boxes = [], sel = -1, cls = 0, drag = null;
+
+const api = async (path, body) => {
+  const r = await fetch(path, body === undefined ? {} : {method: 'POST', body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+};
+const msg = (t, err) => { $('msg').className = err ? 'msg err' : 'msg'; $('msg').textContent = t; };
+
+NAMES.forEach((n, i) => {
+  const b = document.createElement('button');
+  b.textContent = `${i + 1} ${n}`; b.style.background = COLORS[i];
+  b.onclick = () => setCls(i);
+  $('cls').append(b);
+});
+function setCls(i) {
+  cls = i;
+  if (sel >= 0) boxes[sel].c = i;
+  [...$('cls').children].forEach((b, k) => b.classList.toggle('on', k === i));
+  draw();
+}
+setCls(0);
+
+function draw() {
+  ctx.clearRect(0, 0, CW, CH);
+  if (img) ctx.drawImage(img, 0, 0, CW, CH);
+  boxes.forEach((b, i) => {
+    const [x1, y1, x2, y2] = [b.x1 * CW, b.y1 * CH, b.x2 * CW, b.y2 * CH];
+    ctx.lineWidth = i === sel ? 4 : 2; ctx.strokeStyle = ctx.fillStyle = COLORS[b.c];
+    ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+    const t = NAMES[b.c] + (b.s !== undefined ? ` ${(b.s * 100).toFixed(0)}%` : ' (sửa)');
+    ctx.font = 'bold 14px system-ui'; const tw = ctx.measureText(t).width + 8;
+    ctx.fillRect(x1, Math.max(0, y1 - 18), tw, 18); ctx.fillStyle = '#fff'; ctx.fillText(t, x1 + 4, Math.max(13, y1 - 5));
+    if (i === sel) { ctx.fillStyle = COLORS[b.c]; for (const [hx, hy] of [[x1, y1], [x2, y1], [x1, y2], [x2, y2]]) ctx.fillRect(hx - 5, hy - 5, 10, 10); }
+  });
+  $('del').disabled = sel < 0;
+}
+
+const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+cv.onmousedown = e => {
+  if (!img) return;
+  const [x, y] = pos(e), tol = 8 / CW;
+  for (let i = boxes.length - 1; i >= 0; i--) {                 // goc cua box dang chon -> doi kich thuoc
+    const b = boxes[i];
+    if (i !== sel) continue;
+    for (const [kx, ky] of [['x1', 'y1'], ['x2', 'y1'], ['x1', 'y2'], ['x2', 'y2']])
+      if (Math.abs(b[kx] - x) < tol && Math.abs(b[ky] - y) < tol * 4 / 3) { drag = {mode: 'corner', kx, ky}; return; }
+  }
+  for (let i = boxes.length - 1; i >= 0; i--) {                 // trong box -> chon + di chuyen
+    const b = boxes[i];
+    if (x > b.x1 && x < b.x2 && y > b.y1 && y < b.y2) {
+      sel = i; setCls(b.c); drag = {mode: 'move', x, y, b0: {...b}}; draw(); return;
+    }
+  }
+  boxes.push({c: cls, x1: x, y1: y, x2: x, y2: y});             // vung trong -> ve box moi
+  sel = boxes.length - 1; drag = {mode: 'corner', kx: 'x2', ky: 'y2', fresh: true}; draw();
+};
+cv.onmousemove = e => {
+  if (!drag) return;
+  const [x, y] = pos(e).map(v => Math.max(0, Math.min(1, v))), b = boxes[sel];
+  if (drag.mode === 'move') {
+    const dx = x - drag.x, dy = y - drag.y, w = drag.b0.x2 - drag.b0.x1, h = drag.b0.y2 - drag.b0.y1;
+    b.x1 = Math.max(0, Math.min(1 - w, drag.b0.x1 + dx)); b.y1 = Math.max(0, Math.min(1 - h, drag.b0.y1 + dy));
+    b.x2 = b.x1 + w; b.y2 = b.y1 + h;
+  } else { b[drag.kx] = x; b[drag.ky] = y; }
+  delete b.s; draw();
+};
+window.onmouseup = () => {
+  if (!drag) return;
+  const b = boxes[sel];
+  if (b) {
+    [b.x1, b.x2] = [Math.min(b.x1, b.x2), Math.max(b.x1, b.x2)]; [b.y1, b.y2] = [Math.min(b.y1, b.y2), Math.max(b.y1, b.y2)];
+    if ((b.x2 - b.x1) * 320 < 3 || (b.y2 - b.y1) * 240 < 3) { boxes.splice(sel, 1); sel = -1; }   // keo nham
+  }
+  drag = null; draw();
+};
+function delSel() { if (sel >= 0) { boxes.splice(sel, 1); sel = -1; draw(); } }
+
+async function capture() {
+  $('cap').disabled = true; msg('Board đang chụp + detect... (tạm dừng stream để nhường băng thông)');
+  $('stream').onerror = null; $('stream').src = '';           // WiFi yếu: stream giành băng thông với ảnh chụp
+  try {
+    const r = await api('/api/capture', {});
+    cur = r.id;
+    boxes = r.dets.map(d => ({c: NAMES.indexOf(d.c), s: d.s, x1: d.b[0], y1: d.b[1], x2: d.b[2], y2: d.b[3]}));
+    sel = -1;
+    img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = `/img/${cur}.jpg?${Date.now()}`; });
+    draw();
+    $('save').disabled = $('skip').disabled = false;
+    msg(`Board detect ${r.dets.length} box (suy luận ${r.ms_det} ms). Đúng hết thì bấm S, sai thì sửa rồi S.`);
+  } catch (e) { msg('Lỗi chụp: ' + e.message + ' — mạng yếu, bấm C thử lại', true); }
+  $('cap').disabled = false;
+  $('stream').onerror = streamRetry; setStream($('board').value);   // bật lại stream
+}
+async function save() {
+  if (!cur) return;
+  try {
+    const r = await api('/api/save', {id: cur, boxes, split: $('split').value, tag: $('tag').value.trim()});
+    msg(`Đã lưu vào ${r.split.toUpperCase()} (${r.n_box} box). Tổng: train ${r.saved.train}, valid ${r.saved.valid}.`);
+    cur = null; img = null; boxes = []; sel = -1; draw();
+    $('save').disabled = $('skip').disabled = true;
+    refresh();
+    if ($('auto').checked) capture();
+  } catch (e) { msg('Lỗi lưu: ' + e.message, true); }
+}
+function skip() { cur = null; img = null; boxes = []; sel = -1; draw(); $('save').disabled = $('skip').disabled = true; msg('Đã bỏ ảnh.'); }
+
+$('cap').onclick = capture; $('save').onclick = save; $('skip').onclick = skip; $('del').onclick = delSel;
+
+// Chọn train/valid theo VẬT: giữ lựa chọn + tên vật giữa các ảnh (và khi tải lại trang)
+const store = (k, v) => { try { v === undefined ? null : localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } };
+$('split').value = store('studio.split') || 'train';
+$('tag').value = store('studio.tag') || '';
+function splitUI() {
+  const v = $('split').value === 'valid';
+  $('split').style.background = v ? '#fef3c7' : '';
+  $('save').textContent = v ? 'Lưu vào VALID' : 'Lưu vào train';
+  $('save').append(' ', Object.assign(document.createElement('kbd'), {textContent: 'S'}));
+  store('studio.split', $('split').value);
+}
+$('split').onchange = splitUI; splitUI();
+$('tag').onchange = () => store('studio.tag', $('tag').value.trim());
+function tagWarn(s) {   // vật vừa có ở train vừa có ở valid -> valid không còn đo vật lạ
+  const both = (s.tags_both || []);
+  $('splitWarn').innerHTML = both.length ? `<span class="err">Vật có ở cả train lẫn valid: ${both.join(', ')}</span>`
+    : s.tags_valid && s.tags_valid.length ? `vật giữ riêng cho valid: ${s.tags_valid.join(', ')}` : '';
+}
+
+window.onkeydown = e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const k = e.key.toLowerCase();
+  if (k === 'v') { $('split').value = $('split').value === 'valid' ? 'train' : 'valid'; splitUI(); }
+  else if (k >= '1' && k <= '7') setCls(+k - 1);
+  else if (k === 'delete' || k === 'backspace') { e.preventDefault(); delSel(); }
+  else if (k === 's' && !$('save').disabled) save();
+  else if (k === 'c' && !$('cap').disabled) capture();
+  else if (k === 'x' && !$('skip').disabled) skip();
+};
+
+// ---- board, du lieu, train, deploy
+// Stream MJPEG đứt khi WiFi nghẽn -> tự nối lại sau 3 s (thêm ?t= để trình duyệt mở kết nối mới)
+let streamBase = '';
+function setStream(b) {
+  streamBase = b ? b.replace(/\/$/, '').replace(/(:\d+)?$/, ':81') + '/stream' : '';
+  $('stream').src = streamBase ? streamBase + '?t=' + Date.now() : '';
+}
+function streamRetry() { if (streamBase) setTimeout(() => setStream($('board').value), 3000); }
+$('stream').onerror = streamRetry;
+$('stream').ondblclick = () => setStream($('board').value);   // nhấp đúp vào khung stream = nối lại ngay
+$('setBoard').onclick = async () => { await api('/api/board', {board: $('board').value}); setStream($('board').value); refresh(); };
+// Model đang chạy trên board xác định bằng crc board báo (GET /model), không theo state trên máy
+let boardCrc = null, lastStatus = null, deploying = null;
+async function boardModel() {
+  try { const m = await api('/api/board_model'); boardCrc = m.crc; boardModelText(m); }
+  catch (e) { boardCrc = null; $('boardModel').textContent = 'chưa kết nối được board'; }
+  render();
+}
+function nameOfCrc(s, crc) {
+  if (!s || !crc) return null;
+  const b = (s.bases || []).find(b => b.crc === crc);
+  if (b) return b.label;
+  const r = s.rounds.find(r => r.crc === crc);
+  return r ? r.name : null;
+}
+let lastModel = null;
+function boardModelText(m) {
+  lastModel = m || lastModel; if (!lastModel) return;
+  const n = nameOfCrc(lastStatus, lastModel.crc);
+  $('boardModel').innerHTML = `board đang chạy: <span class="boardNow">${n || 'model khác'}</span> (crc ${lastModel.crc})`;
+}
+const fmt = v => v === undefined ? '–' : v.toFixed(3);
+const delta = (a, b) => a === undefined || b === undefined ? '' : `<span class="${b >= a ? 'up' : 'down'}">${fmt(a)} → ${fmt(b)}</span>`;
+function deployCell(c, name) {
+  if (deploying === name) { c.innerHTML = '<span class="msg">đang đẩy lên board...</span>'; return; }
+  const b = document.createElement('button'); b.textContent = 'Deploy'; b.className = 'ghost';
+  b.disabled = deploying !== null;
+  b.onclick = async () => {
+    deploying = name; render();
+    try { const d = await api('/api/deploy', {round: name}); if (!d.ok) alert('Board báo lỗi: ' + d.msg); }
+    catch (e) { alert('Lỗi: ' + e.message); }
+    deploying = null; await boardModel(); refresh();
+  };
+  c.append(b);
+}
+function render() {
+  const s = lastStatus; if (!s) return;
+  boardModelText();
+  $('rounds').innerHTML = '';
+  const rows = s.rounds.slice().reverse();
+  for (const b of (s.bases || []).slice().reverse()) rows.push({name: b.name, label: b.label, crc: b.crc, ok: true, base: true});
+  for (const r of rows) {
+    const tr = $('rounds').insertRow();
+    const using = boardCrc && r.crc === boardCrc;
+    if (using) tr.className = 'using';
+    tr.insertCell().textContent = r.label || r.name;
+    tr.insertCell().textContent = r.base ? 'ảnh thực' : r.ov_train !== undefined ? `${r.ov_train}/${r.ov_valid}` : '';
+    tr.insertCell().innerHTML = r.base ? '–' : r.running ? 'đang chạy' : r.ok === false ? `<span class="err">lỗi</span>` : delta(r.old?.map50, r.new?.map50) || '–';
+    tr.insertCell().innerHTML = r.base ? '–' : delta(r.old?.count_acc, r.new?.count_acc) || '–';
+    const c = tr.insertCell();
+    if (using) c.innerHTML = '<span class="badge">● Đang dùng trên board</span>';
+    else if (r.ok) deployCell(c, r.name);
+  }
+}
+async function refresh() {
+  try {
+    const s = await api('/api/status');
+    lastStatus = s;
+    if (!$('board').value && s.board) { $('board').value = s.board; setStream(s.board); }
+    $('saved').textContent = `Ảnh OV7670 đã gán nhãn: train ${s.saved.train}, valid ${s.saved.valid} · vòng train sau khởi tạo từ: ${s.current}`;
+    $('train').disabled = s.training || s.saved.train < 5;
+    $('trainMsg').textContent = s.training ? 'đang train...' : s.saved.train < 5 ? 'cần ≥ 5 ảnh train' : '';
+    $('log').textContent = s.train_log || '–';
+    tagWarn(s);
+    render();
+  } catch (e) {}
+}
+$('train').onclick = async () => {
+  $('train').blur();   // bỏ focus: tránh Enter/Space về sau bấm lại nút này
+  if (!confirm(`Bắt đầu train vòng mới (${$('epochs').value} epoch, BTC ${$('btcw').value})?`)) return;
+  try { await api('/api/train', {epochs: +$('epochs').value, btc_weight: +$('btcw').value}); refresh(); } catch (e) { alert(e.message); }
+};
+refresh().then(boardModel);
+setInterval(refresh, 3000);
+setInterval(() => { if (deploying === null) boardModel(); }, 20000);   // hỏi board thưa để không tranh WiFi
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+ "tflite": "G:\\Ky5Nam3\\EdgeAI\\runs\\loop\\r09\\det_int8.tflite",
+ "data": [
+  "G:\\Ky5Nam3\\EdgeAI\\external\\ov7670\\valid"
+ ],
+ "n_images": 30,
+ "criterion": "dem dung theo lop, hoa -> F1 IoU0.5",
+ "thresholds": {
+  "bottle": 0.175,
+  "cup": 0.35,
+  "phone": 0.35,
+  "book": 0.225,
+  "mouse": 0.35,
+  "box": 0.45,
+  "toy_car": 0.125
+ },
+ "cv_folds": 5,
+ "cv_count_acc_cell": {
+  "global_0.35": 0.7952380952380953,
+  "per_class": 0.7857142857142857
+ },
+ "cv_count_acc_all_classes": {
+  "global_0.35": 0.13333333333333333,
+  "per_class": 0.23333333333333334
+ },
+ "cv_count_acc_by_class": {
+  "bottle": {
+   "global_0.35": 0.26666666666666666,
+   "per_class": 0.4666666666666667
+  },
+  "cup": {
+   "global_0.35": 1.0,
+   "per_class": 1.0
+  },
+  "phone": {
+   "global_0.35": 0.9666666666666667,
+   "per_class": 0.9666666666666667
+  },
+  "book": {
+   "global_0.35": 0.8666666666666667,
+   "per_class": 0.8
+  },
+  "mouse": {
+   "global_0.35": 0.9666666666666667,
+   "per_class": 0.9
+  },
+  "box": {
+   "global_0.35": 0.8666666666666667,
+   "per_class": 0.8
+  },
+  "toy_car": {
+   "global_0.35": 0.6333333333333333,
+   "per_class": 0.5666666666666667
+  }
+ }
+}

@@ -1,0 +1,42 @@
+# Thư viện cho dự án Edge AI Challenge 2026. Một file dùng cho cả hai trường hợp, pip tự chọn theo phiên bản Python:
+#   - Python >= 3.11 (khuyên dùng 3.12 như máy nhà): đúng phiên bản máy nhà.
+#   - Python 3.10 (vd. Ubuntu 22.04 mặc định): keras 3.12.4, numpy 2.2.6... (bản mới nhất còn hỗ trợ 3.10).
+#     Đã thử 28/11/2026: keras 3.12.4 nạp trọng số lưu bằng 3.15.1 qua det.model.load_det, lệch 0,0; train double loss
+#     chạy được; máy nhà (3.15.1) đọc lại trọng số lưu bằng 3.12.4, lệch 0,0.
+#
+# Cài trên server Linux có GPU NVIDIA:
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
+# hoặc Python 3.12 song song bằng uv (không cần root, không đụng Python hệ thống):
+#   uv venv .venv --python 3.12 && source .venv/bin/activate
+#   uv pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match
+# Bản torch "+cu126" cần driver NVIDIA hỗ trợ CUDA 12.6 trở lên (xem `nvidia-smi`).
+# Kiểm tra: python -c "import torch, keras; print(torch.cuda.is_available(), keras.__version__)"
+
+# ---- Train detection trên GPU (KERAS_BACKEND=torch) ----
+torch==2.14.1+cu126
+keras==3.15.1; python_version >= "3.11"
+keras==3.12.4; python_version < "3.11"
+numpy==2.5.4; python_version >= "3.11"
+numpy==2.2.6; python_version < "3.11"
+opencv-python==5.0.0.93          # server không màn hình: có thể thay bằng opencv-python-headless==5.0.0.93
+h5py==3.14.0
+
+# ---- Export TFLite INT8 (detection, intent) và train intent (KERAS_BACKEND=tensorflow, chạy CPU) ----
+tensorflow==2.21.0
+
+# ---- Dữ liệu, EDA, intent ----
+pandas==3.1.1; python_version >= "3.11"
+pandas==2.3.3; python_version < "3.11"
+scikit-learn==1.9.1; python_version >= "3.11"
+scikit-learn==1.7.2; python_version < "3.11"
+scipy==1.18.1; python_version >= "3.11"
+scipy==1.15.3; python_version < "3.11"
+matplotlib==3.11.2; python_version >= "3.11"
+matplotlib==3.10.9; python_version < "3.11"
+pillow==13.0.0; python_version >= "3.11"
+pillow==12.3.0; python_version < "3.11"
+
+# ---- Chạy notebook (notebooks/*.ipynb) ----
+ipykernel==7.4.0; python_version >= "3.11"
+ipykernel==7.3.0; python_version < "3.11"
