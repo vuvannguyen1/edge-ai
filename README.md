@@ -53,3 +53,4 @@ python pipeline/make_submission.py --data . --det runs/v9_ft_g/det_int8.tflite \
 
 Detection 320×240 cần đặt biến môi trường trước khi chạy: `EDGE_IMGSZ=320x240`, `EDGE_STRIDES=4,8,16` (head stride 4),
 `EDGE_DET_K` theo `train_meta.json` của run.
+- `firmware_backup/sdkconfig`: sdkconfig (ESP-IDF 5.3.2) lúc build firmware chung kết, đã che SSID / mật khẩu WiFi (`<dien_vao>`). Repo firmware chỉ có `sdkconfig.defaults`.
