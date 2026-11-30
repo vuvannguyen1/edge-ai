@@ -35,6 +35,7 @@ Nhánh này giữ code, notebook, cấu hình và kết quả các thí nghiệm
   `tools/`. Hướng dẫn chạy chi tiết: `pipeline/README.md`.
 - `notebooks/`: notebook Kaggle từng việc (`kaggle_viec5` → `kaggle_viec16`), notebook train/xuất ở máy.
 - `runs/`: kết quả từng thí nghiệm, kể cả `runs/loop/r01..r10` (r06 → r10 có trọng số đầy đủ ở nhánh `detection-r10`).
+  `runs/loop/pending/`: 52 ảnh OV7670 đã chụp nhưng chưa gán nhãn.
 - `eda/`: script EDA, bảng thống kê và hình tổng hợp.
 - `handoff_v13/`, `handoff_v14/`: gói model gửi bạn làm firmware. `gui_dong_doi_intent/`: gói gửi bạn làm intent.
 - `DECLARATIONS.md`: khai báo dữ liệu ngoài và trọng số pretrained (bản đầy đủ cả detection lẫn intent).
