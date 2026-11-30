@@ -3,7 +3,7 @@
 Dùng để so các run trên cùng tập (vd. ảnh thực Roboflow valid và COCO+Open Images valid = vật thể lạ).
   KERAS_BACKEND=torch EDGE_IMGSZ=320x240 EDGE_STRIDES=4,8,16 \
   python pipeline/det/eval_keras.py --weights runs/a/last.keras runs/b/last.keras \
-      --sets real=external/edgeai_v14/valid general=external/general7/valid --out eval.json
+      --sets real=du_lieu_ngoai/roboflow_edgeai_v2/valid general=external/general7/valid --out eval.json
 Mỗi thư mục trong --sets chứa images/*.jpg + labels/*.txt.
 """
 import argparse, json, sys

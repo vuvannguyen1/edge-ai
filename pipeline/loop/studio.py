@@ -3,9 +3,9 @@
 Chạy (từ thư mục EdgeAI), rồi mở http://127.0.0.1:8765 :
   .venv-torch/Scripts/python.exe pipeline/loop/studio.py --board http://<IP board>
 
-Board và máy tính phải cùng mạng WiFi (firmware chế độ STA). Ảnh + nhãn YOLO lưu ở external/ov7670/{train,valid}.
+Board và máy tính phải cùng mạng WiFi (firmware chế độ STA). Ảnh + nhãn YOLO lưu ở du_lieu_ngoai/ov7670/{train,valid}.
 Valid chọn THEO VẬT: ảnh valid chỉ chứa những vật giữ riêng (không chụp cho train) để đo khả năng nhận vật lạ;
-tên vật ghi kèm ở external/ov7670/meta.jsonl, studio cảnh báo khi một vật có ở cả hai phần.
+tên vật ghi kèm ở du_lieu_ngoai/ov7670/meta.jsonl, studio cảnh báo khi một vật có ở cả hai phần.
 Train = pipeline/loop/train_round.py (tiến trình nền).
 """
 import argparse, json, re, subprocess, sys, threading, time, urllib.request

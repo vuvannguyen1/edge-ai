@@ -9,7 +9,7 @@ Tiêu chí cho lớp c: tỉ lệ ảnh có số box lớp c ĐẾM ĐÚNG bằn
 Chạy (từ EdgeAI, .venv-tf):
   set EDGE_IMGSZ=320x240 & set EDGE_STRIDES=4,8,16
   python pipeline/det/tune_class_thresh.py --tflite runs/v14_real/det_int8.tflite \
-      --data external/edgeai_v14/valid --out runs/v14_real/class_thresh.json
+      --data du_lieu_ngoai/roboflow_edgeai_v2/valid --out runs/v14_real/class_thresh.json
   (--data nhận nhiều thư mục images/ + labels/, ví dụ thêm ảnh OV7670 đã gán nhãn)
 """
 import argparse, glob, json, os, sys
@@ -95,7 +95,7 @@ def count_acc(preds, gts, thr, idx):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tflite", default="runs/v14_real/det_int8.tflite")
-    ap.add_argument("--data", nargs="+", default=["external/edgeai_v14/valid"])
+    ap.add_argument("--data", nargs="+", default=["du_lieu_ngoai/roboflow_edgeai_v2/valid"])
     ap.add_argument("--out", default="runs/v14_real/class_thresh.json")
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--seed", type=int, default=42)

@@ -1,6 +1,7 @@
 # Khai báo dữ liệu ngoài và trọng số pretrained (detection)
 
-Model intent khai báo ở repo intent riêng.
+Model intent khai báo ở repo intent riêng (`github.com/Merlin-0109/edge_ai`). `runs/intent_v4_last/` chỉ là bản sao model intent chung kết
+(checkpoint `last_v2_compatible.pt` của repo đó, có pretrained MASSIVE) để xuất firmware từ repo này.
 
 Theo thể lệ Edge AI Challenge 2026 lần 2: mọi dữ liệu ngoài và trọng số pretrained phải được ghi lại ở đây.
 

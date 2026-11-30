@@ -1,7 +1,7 @@
 """Một vòng fine-tune detection trên ảnh OV7670 (vòng lặp chụp -> sửa nhãn -> train -> cập nhật trọng số).
 
 Các bước (mỗi bước là tiến trình con, log ghi vào runs/loop/rNN/round.log):
-  1. Gộp dữ liệu: runs/loop/rNN/data/train = ảnh thực (external/edgeai_v14/train) + ảnh OV7670 train x --ov-repeat;
+  1. Gộp dữ liệu: runs/loop/rNN/data/train = ảnh thực (du_lieu_ngoai/roboflow_edgeai_v2/train) + ảnh OV7670 train x --ov-repeat;
      runs/loop/rNN/data/valid = ảnh OV7670 valid (giữ riêng, không train).
   2. Train: pipeline/det/train_det.py (KERAS_BACKEND=torch, GPU), khởi tạo từ last.keras của model hiện tại,
      cùng cấu hình v14 (arch 64,64,72, --extra-only). Không export trong lúc train.
@@ -17,8 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]                  # thư mục EdgeAI
 PIPE = ROOT / "pipeline"
 LOOP = Path(os.environ.get("EDGE_LOOP_DIR", ROOT / "runs" / "loop"))          # đè bằng biến môi trường khi chạy thử
-OV = Path(os.environ.get("EDGE_OV_DIR", ROOT / "external" / "ov7670"))      # ảnh OV7670 đã gán nhãn (studio.py ghi vào đây)
-REAL = ROOT / "external" / "edgeai_v14"                     # ảnh thực Roboflow (v14 đã train trên train/)
+OV = Path(os.environ.get("EDGE_OV_DIR", ROOT / "du_lieu_ngoai" / "ov7670"))  # ảnh OV7670 đã gán nhãn (studio.py ghi vào đây)
+REAL = ROOT / "du_lieu_ngoai" / "roboflow_edgeai_v2"        # ảnh thực Roboflow (v14 đã train trên train/)
 BASE_RUN = ROOT / "runs" / "v14_real"                       # model khởi đầu
 PY = sys.executable
 ENV = {**os.environ, "EDGE_IMGSZ": "320x240", "EDGE_STRIDES": "4,8,16", "PYTHONIOENCODING": "utf-8",
