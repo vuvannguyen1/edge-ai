@@ -1,0 +1,33 @@
+# Môi trường Python
+.venv*/
+__pycache__/
+
+# Dữ liệu gốc (chỉ đọc, không đưa vào git)
+/train/
+/test/
+
+# Trọng số và file nộp (lớn, tạo lại được)
+*.keras
+*.tflite
+submission*.csv
+
+# Cache EDA và log thô của run
+eda/**/cache/
+runs/*.log
+# Giữ lại kết quả nhỏ của mỗi run
+!runs/**/summary.json
+!runs/**/log.json
+!runs/**/split.json
+
+# Gói tải lên Kaggle (chứa trọng số, tạo lại được bằng notebooks/make_kaggle_zip.py)
+kaggle_upload/
+
+# Gói checkpoint các bài nộp (lớn, tạo lại bằng script)
+checkpoints/
+
+# Dữ liệu ngoài (Roboflow) và file zip tải về
+external/
+*.zip
+
+# vong lap OV7670 (pipeline/loop): anh cho, ban chep du lieu, checkpoint tung vong
+runs/loop/

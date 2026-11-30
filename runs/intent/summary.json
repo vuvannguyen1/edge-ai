@@ -1,0 +1,8 @@
+{
+  "cv_acc": 1.0,
+  "best_epoch": 30,
+  "fold0_float": 1.0,
+  "fold0_int8": 1.0,
+  "params": 28005,
+  "tflite_kb": 39.1015625
+}

@@ -1,0 +1,48 @@
+{
+ "imgsz": "320x240",
+ "git_commit": "b9c5478",
+ "argv": [
+  "pipeline\\det\\train_det.py",
+  "--data",
+  ".",
+  "--out",
+  "runs/smoke_320x240",
+  "--epochs",
+  "1",
+  "--batch",
+  "16",
+  "--eval-every",
+  "1",
+  "--val-frac",
+  "0.1",
+  "--limit",
+  "640"
+ ],
+ "params": 194008,
+ "tflite_kb": 303.078125,
+ "ops": [
+  "ADD",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "RESIZE_NEAREST_NEIGHBOR"
+ ],
+ "init_weights": null,
+ "val_map50_float": 0.0,
+ "teacher": null,
+ "kd_weight": null,
+ "train_backend": "torch",
+ "batch": 16,
+ "lr": 0.002,
+ "epochs_planned": 1,
+ "epochs_run": 1,
+ "val_map50_int8": 0.0,
+ "ap_int8": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

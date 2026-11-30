@@ -1,0 +1,21 @@
+{
+ "params": 168256,
+ "tflite_kb": 269.6796875,
+ "ops": [
+  "ADD",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "RESIZE_NEAREST_NEIGHBOR"
+ ],
+ "val_map50_float": 0.0009058943603753247,
+ "val_map50_int8": 0.0011364070483377896,
+ "ap_int8": [
+  0.0,
+  0.0,
+  0.0,
+  0.008,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

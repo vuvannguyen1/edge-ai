@@ -1,0 +1,3 @@
+từ OOV,số lần trong test,số câu test,từ train gần nhất,khoảng cách sửa,đúng cấu trúc âm tiết
+lech,53,53,sach,2,có (từ mới hợp lệ)
+kiem,46,46,kieu,1,có (từ mới hợp lệ)

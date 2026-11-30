@@ -1,0 +1,52 @@
+{
+ "imgsz": "320x240",
+ "git_commit": "578e6d0",
+ "argv": [
+  "G:\\Ky5Nam3\\EdgeAI\\pipeline\\det\\train_det.py",
+  "--data",
+  ".",
+  "--out",
+  "runs/det_320x240",
+  "--epochs",
+  "120",
+  "--batch",
+  "16",
+  "--eval-every",
+  "5",
+  "--val-frac",
+  "0.1",
+  "--limit",
+  "0",
+  "--patience",
+  "0",
+  "--stop-after",
+  "0"
+ ],
+ "params": 194008,
+ "tflite_kb": 303.078125,
+ "ops": [
+  "ADD",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "RESIZE_NEAREST_NEIGHBOR"
+ ],
+ "init_weights": null,
+ "val_map50_float": 0.9687178742245021,
+ "teacher": null,
+ "kd_weight": null,
+ "train_backend": "torch",
+ "batch": 16,
+ "lr": 0.002,
+ "epochs_planned": 120,
+ "epochs_run": 120,
+ "val_map50_int8": 0.9675290289370014,
+ "ap_int8": [
+  0.9798,
+  0.9802,
+  0.9688,
+  0.9584,
+  0.9572,
+  0.987,
+  0.9412
+ ]
+}

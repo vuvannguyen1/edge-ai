@@ -1,0 +1,51 @@
+{
+ "imgsz": 160,
+ "git_commit": "930e89c",
+ "argv": [
+  "G:\\Ky5Nam3\\EdgeAI\\pipeline\\det\\train_det.py",
+  "--data",
+  ".",
+  "--out",
+  "runs/kd_w0_fix",
+  "--epochs",
+  "120",
+  "--batch",
+  "16",
+  "--eval-every",
+  "5",
+  "--val-frac",
+  "0.1",
+  "--stop-after",
+  "10",
+  "--teacher",
+  "runs/teacher_resume/teacher.keras",
+  "--kd-weight",
+  "0"
+ ],
+ "params": 194008,
+ "tflite_kb": 303.078125,
+ "ops": [
+  "ADD",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "RESIZE_NEAREST_NEIGHBOR"
+ ],
+ "val_map50_float": 0.657861764113646,
+ "teacher": "runs/teacher_resume/teacher.keras",
+ "kd_weight": 0.0,
+ "train_backend": "torch",
+ "batch": 16,
+ "lr": 0.002,
+ "epochs_planned": 120,
+ "epochs_run": 10,
+ "val_map50_int8": 0.6560324566664387,
+ "ap_int8": [
+  0.5925,
+  0.8136,
+  0.5788,
+  0.8201,
+  0.4498,
+  0.8444,
+  0.493
+ ]
+}

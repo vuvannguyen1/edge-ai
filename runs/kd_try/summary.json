@@ -1,0 +1,25 @@
+{
+ "imgsz": 160,
+ "params": 194008,
+ "tflite_kb": 303.078125,
+ "ops": [
+  "ADD",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "RESIZE_NEAREST_NEIGHBOR"
+ ],
+ "val_map50_float": 0.000858735350412982,
+ "teacher": "runs/teacher/best.keras",
+ "kd_weight": 1.0,
+ "train_backend": "torch",
+ "val_map50_int8": 0.0007982261976426732,
+ "ap_int8": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0056,
+  0.0
+ ]
+}

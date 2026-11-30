@@ -1,0 +1,25 @@
+{
+ "imgsz": 160,
+ "params": 194008,
+ "tflite_kb": 303.078125,
+ "ops": [
+  "ADD",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "RESIZE_NEAREST_NEIGHBOR"
+ ],
+ "val_map50_float": 0.9285252152372553,
+ "teacher": null,
+ "kd_weight": null,
+ "train_backend": "torch",
+ "val_map50_int8": 0.9264921887598072,
+ "ap_int8": [
+  0.9571,
+  0.9437,
+  0.9195,
+  0.9412,
+  0.8931,
+  0.9776,
+  0.8532
+ ]
+}

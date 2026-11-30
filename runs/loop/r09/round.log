@@ -1,0 +1,463 @@
+[1/5] Gộp dữ liệu (ảnh OV x5)
+      ảnh thực 1187 + ảnh OV 110 x5; OV valid 30
+[2/5] Train (GPU), double loss: thực 0.7 / BTC 0.3
+
+$ G:\Ky5Nam3\EdgeAI\.venv-torch\Scripts\python.exe G:\Ky5Nam3\EdgeAI\pipeline\det\train_det.py --data . --out G:\Ky5Nam3\EdgeAI\runs\loop\r09 --epochs 20 --batch 16 --lr 0.0003 --eval-every 5 --empty-p 0.05 --arch 64,64,72 --no-export --workers 2 --init-weights G:\Ky5Nam3\EdgeAI\runs\loop\r07\last.keras --extra-data G:\Ky5Nam3\EdgeAI\runs\loop\r09\data --extra-splits train --btc-weight 0.3
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795862442.117302   15676 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795862444.723884   15676 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+G:\Ky5Nam3\EdgeAI\pipeline\det\data.py:31: UserWarning: loadtxt: input contained no data: "G:\Ky5Nam3\EdgeAI\runs\loop\r09\data\valid\labels\ov_20261128_142855.txt"
+  a = np.loadtxt(path, ndmin=2, dtype=np.float32)
+Đọc 6000 ảnh trong 12s
+Backend Keras: torch
+Dữ liệu ngoài: 1737 ảnh (train) x1 + 0 ảnh BTC
+Khởi tạo trọng số từ G:\Ky5Nam3\EdgeAI\runs\loop\r07\last.keras
+Tham số: 198,196   input: 320x240 (rộng x cao)   stride: 4,8,16   K: 2
+Double loss: mỗi batch 11 ảnh thực (trọng số 0.7) + 5 ảnh BTC bốc ngẫu nhiên từ 5400 ảnh (trọng số 0.3)
+mAP50 val của trọng số khởi tạo (trước khi train): 0.9676
+mAP50 val ảnh ngoài của trọng số khởi tạo: 0.7421
+Epoch 1/20
+158/158 - 77s - 487ms/step - loss: 0.9737 - out_s16_loss: 0.3102 - out_s4_loss: 0.2755 - out_s8_loss: 0.3880
+Epoch 2/20
+158/158 - 72s - 458ms/step - loss: 0.9693 - out_s16_loss: 0.3061 - out_s4_loss: 0.2798 - out_s8_loss: 0.3834
+Epoch 3/20
+158/158 - 73s - 460ms/step - loss: 0.9908 - out_s16_loss: 0.3160 - out_s4_loss: 0.2878 - out_s8_loss: 0.3869
+Epoch 4/20
+158/158 - 72s - 458ms/step - loss: 0.9755 - out_s16_loss: 0.3083 - out_s4_loss: 0.2794 - out_s8_loss: 0.3877
+Epoch 5/20
+  epoch 5: loss 0.9736  val mAP50 0.9677  (best 0.9677)
+  epoch 5: mAP50 val ảnh ngoài 0.8132
+158/158 - 79s - 497ms/step - loss: 0.9736 - out_s16_loss: 0.3087 - out_s4_loss: 0.2798 - out_s8_loss: 0.3851
+Epoch 6/20
+158/158 - 74s - 466ms/step - loss: 0.9777 - out_s16_loss: 0.3114 - out_s4_loss: 0.2820 - out_s8_loss: 0.3843
+Epoch 7/20
+158/158 - 75s - 477ms/step - loss: 0.9723 - out_s16_loss: 0.3083 - out_s4_loss: 0.2810 - out_s8_loss: 0.3830
+Epoch 8/20
+158/158 - 75s - 472ms/step - loss: 0.9736 - out_s16_loss: 0.3101 - out_s4_loss: 0.2771 - out_s8_loss: 0.3864
+Epoch 9/20
+158/158 - 79s - 501ms/step - loss: 0.9730 - out_s16_loss: 0.3073 - out_s4_loss: 0.2830 - out_s8_loss: 0.3828
+Epoch 10/20
+  epoch 10: loss 0.9658  val mAP50 0.9681  (best 0.9681)
+  epoch 10: mAP50 val ảnh ngoài 0.8067
+158/158 - 86s - 542ms/step - loss: 0.9658 - out_s16_loss: 0.2993 - out_s4_loss: 0.2895 - out_s8_loss: 0.3770
+Epoch 11/20
+158/158 - 76s - 481ms/step - loss: 0.9703 - out_s16_loss: 0.3029 - out_s4_loss: 0.2824 - out_s8_loss: 0.3850
+Epoch 12/20
+158/158 - 73s - 462ms/step - loss: 0.9459 - out_s16_loss: 0.3039 - out_s4_loss: 0.2661 - out_s8_loss: 0.3759
+Epoch 13/20
+158/158 - 72s - 457ms/step - loss: 0.9530 - out_s16_loss: 0.3036 - out_s4_loss: 0.2716 - out_s8_loss: 0.3779
+Epoch 14/20
+158/158 - 72s - 459ms/step - loss: 0.9673 - out_s16_loss: 0.3043 - out_s4_loss: 0.2815 - out_s8_loss: 0.3815
+Epoch 15/20
+  epoch 15: loss 0.9502  val mAP50 0.9690  (best 0.9690)
+  epoch 15: mAP50 val ảnh ngoài 0.8368
+158/158 - 78s - 497ms/step - loss: 0.9502 - out_s16_loss: 0.3043 - out_s4_loss: 0.2652 - out_s8_loss: 0.3807
+Epoch 16/20
+158/158 - 73s - 461ms/step - loss: 0.9571 - out_s16_loss: 0.3019 - out_s4_loss: 0.2789 - out_s8_loss: 0.3763
+Epoch 17/20
+158/158 - 73s - 463ms/step - loss: 0.9593 - out_s16_loss: 0.3028 - out_s4_loss: 0.2766 - out_s8_loss: 0.3798
+Epoch 18/20
+158/158 - 73s - 461ms/step - loss: 0.9573 - out_s16_loss: 0.3038 - out_s4_loss: 0.2744 - out_s8_loss: 0.3790
+Epoch 19/20
+158/158 - 73s - 461ms/step - loss: 0.9526 - out_s16_loss: 0.3039 - out_s4_loss: 0.2685 - out_s8_loss: 0.3802
+Epoch 20/20
+  epoch 20: loss 0.9466  val mAP50 0.9694  (best 0.9694)
+  epoch 20: mAP50 val ảnh ngoài 0.8344
+158/158 - 79s - 498ms/step - loss: 0.9466 - out_s16_loss: 0.3011 - out_s4_loss: 0.2691 - out_s8_loss: 0.3765
+GPU: đỉnh bộ nhớ PyTorch giữ 2520 MB / VRAM 4096 MB -> ỔN
+Bỏ qua export (--no-export). Đã ghi G:\Ky5Nam3\EdgeAI\runs\loop\r09\train_meta.json; mAP50 float tốt nhất: 0.9694228358306901
+[3/5] Export INT8
+
+$ G:\Ky5Nam3\EdgeAI\.venv-torch\Scripts\python.exe G:\Ky5Nam3\EdgeAI\pipeline\det\export_det.py --data . --run G:\Ky5Nam3\EdgeAI\runs\loop\r09 --weights last.keras --extra-data G:\Ky5Nam3\EdgeAI\runs\loop\r09\data
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795863993.758440   25224 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795863996.541356   25224 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+G:\Ky5Nam3\EdgeAI\pipeline\det\data.py:31: UserWarning: loadtxt: input contained no data: "G:\Ky5Nam3\EdgeAI\runs\loop\r09\data\valid\labels\ov_20261128_142855.txt"
+  a = np.loadtxt(path, ndmin=2, dtype=np.float32)
+Saved artifact at 'C:\Users\Os\AppData\Local\Temp\tmphztc2jvu'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 240, 320, 3), dtype=tf.float32, name='image')
+Output Type:
+  List[TensorSpec(shape=(None, 60, 80, 12), dtype=tf.float32, name=None), TensorSpec(shape=(None, 30, 40, 12), dtype=tf.float32, name=None), TensorSpec(shape=(None, 15, 20, 12), dtype=tf.float32, name=None)]
+Captures:
+  2304972297552: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972298704: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972298896: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972297360: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972299472: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972295824: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972299856: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972299280: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972298128: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972300432: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972298512: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972301584: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972301776: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972300240: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972296784: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972301968: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972302928: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972302736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972302352: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972303504: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972300624: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972304656: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972304848: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972304080: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972301392: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972303696: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972303312: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972303120: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972304272: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972305808: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972305232: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972305424: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972305616: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972304464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972306768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972306192: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972306384: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972306576: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972300048: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972307728: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972308112: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972307920: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972307152: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972308304: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972306960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972307536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351710672: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351711824: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2304972307344: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351711248: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351711632: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351710288: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351710480: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351710864: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351712784: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351712208: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351712400: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351712592: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351711440: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351713744: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351713168: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351713360: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351713552: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351711056: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351714704: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351714128: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351714320: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351714512: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351712016: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351715664: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351715088: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351715280: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351715472: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351712976: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351716624: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351716048: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351716240: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351716432: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351713936: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351717584: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351717008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351717200: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351717392: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351714896: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351718544: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351717968: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351718160: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351718352: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351715856: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351719504: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351718928: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351719120: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351719312: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351716816: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351720464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351719888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351720080: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351720272: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351717776: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351721424: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351720848: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351721040: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351721232: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351718736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351722384: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351721808: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351722000: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351722192: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351719696: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351723344: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351722768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351722960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351723152: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351720656: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351724304: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351723728: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351723920: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351724112: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351721616: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351725264: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351724688: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351724880: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351725072: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351722576: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351726224: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351725648: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351724496: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351726032: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351725840: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351725456: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351723536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352579600: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352579408: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306351726416: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352580176: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352578832: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352580752: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352580944: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352578640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352581328: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352580560: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352581904: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352582096: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352581520: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352581712: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352581136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352579792: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352579984: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352579216: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352583056: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352582480: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352583632: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352583824: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352579024: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352584208: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352583440: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352584784: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352584976: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352584400: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352584592: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352585936: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352585360: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352584016: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352587664: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352587856: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352587280: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352587472: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352586896: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352587088: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352586512: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352586704: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352582672: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352582864: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352580368: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352586320: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352588816: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352588240: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352586128: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352590544: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352590736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352590160: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352590352: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352589776: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352589968: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352589392: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352589584: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352585552: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352585744: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352583248: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352589200: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352591696: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352591120: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352589008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352593424: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352593616: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352593040: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352593232: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352592656: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352592848: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352592272: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352592464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352588432: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352588624: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352582288: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352592080: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352591504: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352591312: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352594384: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352594768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352591888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2306352590928: TensorSpec(shape=(), dtype=tf.resource, name=None)
+G:\Ky5Nam3\EdgeAI\.venv-torch\Lib\site-packages\tensorflow\lite\python\convert.py:846: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+G:\Ky5Nam3\EdgeAI\.venv-torch\Lib\site-packages\tensorflow\lite\python\interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+{
+ "imgsz": "320x240",
+ "dtype": "int8",
+ "git_commit": "089b405f+dirty",
+ "argv": [
+  "G:\\Ky5Nam3\\EdgeAI\\pipeline\\det\\train_det.py",
+  "--data",
+  ".",
+  "--out",
+  "G:\\Ky5Nam3\\EdgeAI\\runs\\loop\\r09",
+  "--epochs",
+  "20",
+  "--batch",
+  "16",
+  "--lr",
+  "0.0003",
+  "--eval-every",
+  "5",
+  "--empty-p",
+  "0.05",
+  "--arch",
+  "64,64,72",
+  "--no-export",
+  "--workers",
+  "2",
+  "--init-weights",
+  "G:\\Ky5Nam3\\EdgeAI\\runs\\loop\\r07\\last.keras",
+  "--extra-data",
+  "G:\\Ky5Nam3\\EdgeAI\\runs\\loop\\r09\\data",
+  "--extra-splits",
+  "train",
+  "--btc-weight",
+  "0.3"
+ ],
+ "params": 198196,
+ "tflite_kb": 318.609375,
+ "ops": [
+  "ADD",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "RESIZE_NEAREST_NEIGHBOR"
+ ],
+ "strides": "4,8,16",
+ "det_k": 2.0,
+ "init_weights": "G:\\Ky5Nam3\\EdgeAI\\runs\\loop\\r07\\last.keras",
+ "val_map50_init": 0.9675510516328368,
+ "aug_light": false,
+ "extra_data": "G:\\Ky5Nam3\\EdgeAI\\runs\\loop\\r09\\data",
+ "extra_splits": "train",
+ "extra_repeat": 1,
+ "extra_only": false,
+ "btc_weight": 0.3,
+ "btc_per_batch": 5,
+ "extra_holdout": null,
+ "extra_exclude": null,
+ "extra_rot": 0,
+ "map50_extra_init": 0.7420685006252358,
+ "val_map50_float": 0.9694228358306901,
+ "teacher": null,
+ "kd_weight": null,
+ "teacher_chunk": null,
+ "arch": "64,64,72",
+ "w_cls_mul": 1.0,
+ "train_backend": "torch",
+ "batch": 16,
+ "lr": 0.0003,
+ "epochs_planned": 20,
+ "epochs_run": 20,
+ "gpu_peak_mb": 2520,
+ "gpu_total_mb": 4096,
+ "val_map50_int8": 0.9667664776371466,
+ "ap_int8": [
+  0.9823,
+  0.9791,
+  0.9664,
+  0.944,
+  0.9623,
+  0.9826,
+  0.9506
+ ]
+}
+[4/5] Đánh giá trên ảnh OV7670 valid
+
+$ G:\Ky5Nam3\EdgeAI\.venv-torch\Scripts\python.exe G:\Ky5Nam3\EdgeAI\pipeline\det\tune_class_thresh.py --tflite G:\Ky5Nam3\EdgeAI\runs\loop\r09\det_int8.tflite --data G:\Ky5Nam3\EdgeAI\external\ov7670\valid --out G:\Ky5Nam3\EdgeAI\runs\loop\r09\class_thresh.json --folds 5
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795864066.028500   11252 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795864068.651987   11252 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+G:\Ky5Nam3\EdgeAI\.venv-torch\Lib\site-packages\tensorflow\lite\python\interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+{
+ "tflite": "G:\\Ky5Nam3\\EdgeAI\\runs\\loop\\r09\\det_int8.tflite",
+ "data": [
+  "G:\\Ky5Nam3\\EdgeAI\\external\\ov7670\\valid"
+ ],
+ "n_images": 30,
+ "criterion": "dem dung theo lop, hoa -> F1 IoU0.5",
+ "thresholds": {
+  "bottle": 0.175,
+  "cup": 0.35,
+  "phone": 0.35,
+  "book": 0.225,
+  "mouse": 0.35,
+  "box": 0.45,
+  "toy_car": 0.125
+ },
+ "cv_folds": 5,
+ "cv_count_acc_cell": {
+  "global_0.35": 0.7952380952380953,
+  "per_class": 0.7857142857142857
+ },
+ "cv_count_acc_all_classes": {
+  "global_0.35": 0.13333333333333333,
+  "per_class": 0.23333333333333334
+ },
+ "cv_count_acc_by_class": {
+  "bottle": {
+   "global_0.35": 0.26666666666666666,
+   "per_class": 0.4666666666666667
+  },
+  "cup": {
+   "global_0.35": 1.0,
+   "per_class": 1.0
+  },
+  "phone": {
+   "global_0.35": 0.9666666666666667,
+   "per_class": 0.9666666666666667
+  },
+  "book": {
+   "global_0.35": 0.8666666666666667,
+   "per_class": 0.8
+  },
+  "mouse": {
+   "global_0.35": 0.9666666666666667,
+   "per_class": 0.9
+  },
+  "box": {
+   "global_0.35": 0.8666666666666667,
+   "per_class": 0.8
+  },
+  "toy_car": {
+   "global_0.35": 0.6333333333333333,
+   "per_class": 0.5666666666666667
+  }
+ }
+}
+      CŨ  mAP50 0.7230  đếm đúng 0.814
+      MỚI mAP50 0.8144  đếm đúng 0.838
+[5/5] Đóng gói model cho board
+      G:\Ky5Nam3\EdgeAI\runs\loop\r09\model.pkg (326300 byte)
+XONG

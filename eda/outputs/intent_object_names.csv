@@ -1,0 +1,23 @@
+lớp,cách gọi,tổng,COUNT,EXIST,LIST,LOCATION,OUT_OF_SCOPE
+bottle,chai nuoc,165,51,40,0,50,24
+bottle,chai,152,48,46,0,44,14
+bottle,chai nhua,131,50,43,0,38,0
+bottle,binh nuoc,125,45,39,0,41,0
+bottle,binh,17,0,0,0,0,17
+cup,coc,184,47,52,0,51,34
+cup,coc uong nuoc,135,42,45,0,48,0
+cup,tach,128,51,34,0,43,0
+cup,ly,120,43,41,0,36,0
+phone,dien thoai,211,46,72,0,51,42
+phone,dien thoai di dong,185,64,61,0,60,0
+phone,smartphone,155,53,49,0,53,0
+book,sach,549,162,173,0,184,30
+mouse,chuot may tinh,336,102,111,0,112,11
+mouse,chuot,170,59,56,0,55,0
+box,hop,286,83,104,0,75,24
+box,hop giay,124,39,38,0,47,0
+box,thung giay,123,40,42,0,41,0
+toy_car,xe do choi,161,45,40,0,49,27
+toy_car,oto do choi,134,44,46,0,44,0
+toy_car,xe oto do choi,127,49,38,0,40,0
+toy_car,o to do choi,105,37,30,0,38,0

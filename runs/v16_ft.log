@@ -1,0 +1,110 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795844450.064939   14770 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795844450.836313   14770 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Đọc 6000 ảnh trong 9s
+Backend Keras: torch
+Dữ liệu ngoài: 1747 ảnh (train) x1 + 0 ảnh BTC
+Khởi tạo trọng số từ /home/hvl-357/EdgeAI/runs/v16_gen/last.keras
+Tham số: 198,196   input: 320x240 (rộng x cao)   stride: 4,8,16   K: 2
+Double loss: mỗi batch 34 ảnh thực (trọng số 0.7) + 14 ảnh BTC bốc ngẫu nhiên từ 5400 ảnh (trọng số 0.3)
+mAP50 val của trọng số khởi tạo (trước khi train): 0.9671
+mAP50 val ảnh ngoài của trọng số khởi tạo: 0.4396
+Epoch 1/40
+52/52 - 19s - 359ms/step - loss: 4.5520 - out_s16_loss: 1.5786 - out_s4_loss: 1.2481 - out_s8_loss: 1.7253
+Epoch 2/40
+52/52 - 15s - 292ms/step - loss: 4.0110 - out_s16_loss: 1.3493 - out_s4_loss: 1.1331 - out_s8_loss: 1.5286
+Epoch 3/40
+52/52 - 15s - 294ms/step - loss: 3.7598 - out_s16_loss: 1.2359 - out_s4_loss: 1.0890 - out_s8_loss: 1.4349
+Epoch 4/40
+52/52 - 15s - 293ms/step - loss: 3.6348 - out_s16_loss: 1.1795 - out_s4_loss: 1.0586 - out_s8_loss: 1.3967
+Epoch 5/40
+  epoch 5: loss 3.4856  val mAP50 0.9547  (best 0.9547)
+  epoch 5: mAP50 val ảnh ngoài 0.7461
+52/52 - 20s - 377ms/step - loss: 3.4856 - out_s16_loss: 1.1312 - out_s4_loss: 1.0069 - out_s8_loss: 1.3476
+Epoch 6/40
+52/52 - 15s - 289ms/step - loss: 3.4260 - out_s16_loss: 1.1069 - out_s4_loss: 0.9922 - out_s8_loss: 1.3269
+Epoch 7/40
+52/52 - 15s - 288ms/step - loss: 3.3573 - out_s16_loss: 1.0810 - out_s4_loss: 0.9842 - out_s8_loss: 1.2920
+Epoch 8/40
+52/52 - 15s - 288ms/step - loss: 3.3858 - out_s16_loss: 1.0729 - out_s4_loss: 1.0121 - out_s8_loss: 1.3008
+Epoch 9/40
+52/52 - 15s - 288ms/step - loss: 3.3236 - out_s16_loss: 1.0584 - out_s4_loss: 0.9737 - out_s8_loss: 1.2916
+Epoch 10/40
+  epoch 10: loss 3.2248  val mAP50 0.9654  (best 0.9654)
+  epoch 10: mAP50 val ảnh ngoài 0.8034
+52/52 - 19s - 368ms/step - loss: 3.2248 - out_s16_loss: 1.0406 - out_s4_loss: 0.9326 - out_s8_loss: 1.2516
+Epoch 11/40
+52/52 - 15s - 290ms/step - loss: 3.2149 - out_s16_loss: 1.0196 - out_s4_loss: 0.9588 - out_s8_loss: 1.2364
+Epoch 12/40
+52/52 - 15s - 291ms/step - loss: 3.2224 - out_s16_loss: 1.0314 - out_s4_loss: 0.9349 - out_s8_loss: 1.2560
+Epoch 13/40
+52/52 - 15s - 290ms/step - loss: 3.1929 - out_s16_loss: 0.9958 - out_s4_loss: 0.9598 - out_s8_loss: 1.2373
+Epoch 14/40
+52/52 - 15s - 288ms/step - loss: 3.2393 - out_s16_loss: 1.0003 - out_s4_loss: 0.9969 - out_s8_loss: 1.2421
+Epoch 15/40
+  epoch 15: loss 3.0943  val mAP50 0.9656  (best 0.9656)
+  epoch 15: mAP50 val ảnh ngoài 0.8186
+52/52 - 19s - 367ms/step - loss: 3.0943 - out_s16_loss: 0.9770 - out_s4_loss: 0.9196 - out_s8_loss: 1.1977
+Epoch 16/40
+52/52 - 15s - 289ms/step - loss: 3.1175 - out_s16_loss: 0.9921 - out_s4_loss: 0.9123 - out_s8_loss: 1.2131
+Epoch 17/40
+52/52 - 15s - 288ms/step - loss: 3.1284 - out_s16_loss: 0.9933 - out_s4_loss: 0.9211 - out_s8_loss: 1.2141
+Epoch 18/40
+52/52 - 15s - 291ms/step - loss: 3.0765 - out_s16_loss: 0.9658 - out_s4_loss: 0.9236 - out_s8_loss: 1.1870
+Epoch 19/40
+52/52 - 15s - 289ms/step - loss: 3.1188 - out_s16_loss: 0.9827 - out_s4_loss: 0.9305 - out_s8_loss: 1.2056
+Epoch 20/40
+  epoch 20: loss 3.0166  val mAP50 0.9677  (best 0.9677)
+  epoch 20: mAP50 val ảnh ngoài 0.8299
+52/52 - 19s - 366ms/step - loss: 3.0166 - out_s16_loss: 0.9564 - out_s4_loss: 0.8957 - out_s8_loss: 1.1645
+Epoch 21/40
+52/52 - 15s - 290ms/step - loss: 3.1004 - out_s16_loss: 0.9733 - out_s4_loss: 0.9322 - out_s8_loss: 1.1949
+Epoch 22/40
+52/52 - 15s - 289ms/step - loss: 3.0583 - out_s16_loss: 0.9641 - out_s4_loss: 0.9079 - out_s8_loss: 1.1864
+Epoch 23/40
+52/52 - 15s - 291ms/step - loss: 3.0191 - out_s16_loss: 0.9478 - out_s4_loss: 0.9033 - out_s8_loss: 1.1680
+Epoch 24/40
+52/52 - 15s - 289ms/step - loss: 2.9765 - out_s16_loss: 0.9434 - out_s4_loss: 0.8780 - out_s8_loss: 1.1551
+Epoch 25/40
+  epoch 25: loss 3.0122  val mAP50 0.9668  (best 0.9677)
+  epoch 25: mAP50 val ảnh ngoài 0.8302
+52/52 - 19s - 364ms/step - loss: 3.0122 - out_s16_loss: 0.9418 - out_s4_loss: 0.9020 - out_s8_loss: 1.1683
+Epoch 26/40
+52/52 - 15s - 290ms/step - loss: 3.0079 - out_s16_loss: 0.9446 - out_s4_loss: 0.8859 - out_s8_loss: 1.1774
+Epoch 27/40
+52/52 - 15s - 289ms/step - loss: 3.0327 - out_s16_loss: 0.9479 - out_s4_loss: 0.9217 - out_s8_loss: 1.1631
+Epoch 28/40
+52/52 - 15s - 288ms/step - loss: 3.0327 - out_s16_loss: 0.9549 - out_s4_loss: 0.9045 - out_s8_loss: 1.1733
+Epoch 29/40
+52/52 - 15s - 289ms/step - loss: 3.0330 - out_s16_loss: 0.9410 - out_s4_loss: 0.9196 - out_s8_loss: 1.1724
+Epoch 30/40
+  epoch 30: loss 3.0016  val mAP50 0.9680  (best 0.9680)
+  epoch 30: mAP50 val ảnh ngoài 0.8408
+52/52 - 19s - 369ms/step - loss: 3.0016 - out_s16_loss: 0.9394 - out_s4_loss: 0.8946 - out_s8_loss: 1.1675
+Epoch 31/40
+52/52 - 15s - 289ms/step - loss: 2.9755 - out_s16_loss: 0.9379 - out_s4_loss: 0.8864 - out_s8_loss: 1.1512
+Epoch 32/40
+52/52 - 15s - 290ms/step - loss: 3.0072 - out_s16_loss: 0.9390 - out_s4_loss: 0.9193 - out_s8_loss: 1.1490
+Epoch 33/40
+52/52 - 15s - 288ms/step - loss: 2.9939 - out_s16_loss: 0.9482 - out_s4_loss: 0.8679 - out_s8_loss: 1.1778
+Epoch 34/40
+52/52 - 15s - 290ms/step - loss: 3.0027 - out_s16_loss: 0.9418 - out_s4_loss: 0.9018 - out_s8_loss: 1.1590
+Epoch 35/40
+  epoch 35: loss 2.9598  val mAP50 0.9694  (best 0.9694)
+  epoch 35: mAP50 val ảnh ngoài 0.8399
+52/52 - 19s - 364ms/step - loss: 2.9598 - out_s16_loss: 0.9380 - out_s4_loss: 0.8657 - out_s8_loss: 1.1561
+Epoch 36/40
+52/52 - 15s - 291ms/step - loss: 3.0158 - out_s16_loss: 0.9300 - out_s4_loss: 0.9143 - out_s8_loss: 1.1715
+Epoch 37/40
+52/52 - 15s - 291ms/step - loss: 2.9627 - out_s16_loss: 0.9355 - out_s4_loss: 0.8691 - out_s8_loss: 1.1580
+Epoch 38/40
+52/52 - 15s - 288ms/step - loss: 3.0289 - out_s16_loss: 0.9436 - out_s4_loss: 0.9126 - out_s8_loss: 1.1727
+Epoch 39/40
+52/52 - 15s - 288ms/step - loss: 3.0146 - out_s16_loss: 0.9321 - out_s4_loss: 0.9114 - out_s8_loss: 1.1711
+Epoch 40/40
+  epoch 40: loss 2.9794  val mAP50 0.9694  (best 0.9694)
+  epoch 40: mAP50 val ảnh ngoài 0.8404
+52/52 - 19s - 362ms/step - loss: 2.9794 - out_s16_loss: 0.9339 - out_s4_loss: 0.8829 - out_s8_loss: 1.1626
+GPU: đỉnh bộ nhớ PyTorch giữ 8106 MB / VRAM 11903 MB -> ỔN
+Bỏ qua export (--no-export). Đã ghi /home/hvl-357/EdgeAI/runs/v16_ft/train_meta.json; mAP50 float tốt nhất: 0.9694282492217423

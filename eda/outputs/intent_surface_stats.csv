@@ -1,0 +1,14 @@
+đặc điểm,train %,test %
+có dấu tiếng Việt,0.0,0.0
+không dấu,100.0,100.0
+có ký tự ngoài ASCII,0.0,0.0
+viết hoa chữ đầu câu,100.0,100.0
+có chữ hoa ngoài chữ đầu câu,0.77,0.65
+viết HOA toàn bộ,0.0,0.0
+viết thường toàn bộ,0.0,0.0
+có chữ số,0.0,0.0
+có ký tự đặc biệt (không phải chữ/số/dấu cách),100.0,100.0
+kết thúc bằng '?',81.05,76.65
+kết thúc bằng '.',18.95,23.35
+không có dấu kết câu,0.0,0.0
+có khoảng trắng thừa (đầu/cuối/đôi/tab),0.0,0.0

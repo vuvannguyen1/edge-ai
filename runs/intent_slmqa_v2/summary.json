@@ -1,0 +1,105 @@
+{
+ "ckpt": "best_v2_compatible.pt",
+ "params": 194127,
+ "tflite_bytes": 223176,
+ "ops": [
+  "ADD",
+  "CONCATENATION",
+  "CONV_2D",
+  "EXPAND_DIMS",
+  "FULLY_CONNECTED",
+  "GATHER",
+  "MEAN",
+  "MUL",
+  "REDUCE_MAX",
+  "RESHAPE",
+  "RSQRT",
+  "SUB"
+ ],
+ "io": {
+  "inputs": [
+   [
+    "serving_default_byte_ids:0",
+    [
+     1,
+     128
+    ],
+    "int32"
+   ],
+   [
+    "serving_default_word_ids:0",
+    [
+     1,
+     32
+    ],
+    "int32"
+   ]
+  ],
+  "output": [
+   "StatefulPartitionedCall_1:0",
+   [
+    1,
+    15
+   ],
+   "int8",
+   [
+    0.0589110367000103,
+    -20
+   ]
+  ]
+ },
+ "wl": 32,
+ "bl": 128,
+ "train_acc_torch": 1.0,
+ "train_acc_int8": 1.0,
+ "test_agree_int8_vs_torch": 0.9995,
+ "test_target_agree_int8_vs_torch": 0.99675,
+ "test_pred_dist_int8": {
+  "LOCATION": 837,
+  "LIST": 800,
+  "EXIST": 800,
+  "COUNT": 800,
+  "OUT_OF_SCOPE": 763
+ },
+ "decode": {
+  "scope_oos_index": 0,
+  "operations": [
+   "COUNT",
+   "EXIST",
+   "LIST",
+   "LOCATION"
+  ],
+  "targets": [
+   "bottle",
+   "cup",
+   "phone",
+   "book",
+   "mouse",
+   "box",
+   "toy_car",
+   "ALL",
+   "UNSPECIFIED"
+  ],
+  "slices": {
+   "scope": [
+    0,
+    2
+   ],
+   "operation": [
+    2,
+    6
+   ],
+   "target": [
+    6,
+    15
+   ]
+  }
+ },
+ "preprocess": "normalize -> thay cụm tên vật bằng <lớp>_obj -> word_vocab (unk=1, pad=0); byte = utf8(normalize(câu)) + 2 (pad=0)",
+ "meta": {
+  "git_commit": "0d16cfe+dirty",
+  "argv": [
+   "pipeline/intent/convert_slmqa.py"
+  ]
+ }
+}

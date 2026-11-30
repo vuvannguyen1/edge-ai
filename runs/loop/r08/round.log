@@ -1,0 +1,38 @@
+[1/5] Gộp dữ liệu (ảnh OV x7)
+      ảnh thực 1187 + ảnh OV 91 x7; OV valid 22
+[2/5] Train (GPU), double loss: thực 0.7 / BTC 0.3
+
+$ G:\Ky5Nam3\EdgeAI\.venv-torch\Scripts\python.exe G:\Ky5Nam3\EdgeAI\pipeline\det\train_det.py --data . --out G:\Ky5Nam3\EdgeAI\runs\loop\r08 --epochs 20 --batch 16 --lr 0.0003 --eval-every 5 --empty-p 0.05 --arch 64,64,72 --no-export --workers 2 --init-weights G:\Ky5Nam3\EdgeAI\runs\loop\r07\last.keras --extra-data G:\Ky5Nam3\EdgeAI\runs\loop\r08\data --extra-splits train --btc-weight 0.3
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795858293.556785   20068 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795858296.362789   20068 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+G:\Ky5Nam3\EdgeAI\pipeline\det\data.py:31: UserWarning: loadtxt: input contained no data: "G:\Ky5Nam3\EdgeAI\runs\loop\r08\data\valid\labels\ov_20261128_142855.txt"
+  a = np.loadtxt(path, ndmin=2, dtype=np.float32)
+Đọc 6000 ảnh trong 13s
+Backend Keras: torch
+Dữ liệu ngoài: 1824 ảnh (train) x1 + 0 ảnh BTC
+Khởi tạo trọng số từ G:\Ky5Nam3\EdgeAI\runs\loop\r07\last.keras
+Tham số: 198,196   input: 320x240 (rộng x cao)   stride: 4,8,16   K: 2
+Double loss: mỗi batch 11 ảnh thực (trọng số 0.7) + 5 ảnh BTC bốc ngẫu nhiên từ 5400 ảnh (trọng số 0.3)
+mAP50 val của trọng số khởi tạo (trước khi train): 0.9676
+mAP50 val ảnh ngoài của trọng số khởi tạo: 0.7995
+Epoch 1/20
+166/166 - 87s - 526ms/step - loss: 0.9533 - out_s16_loss: 0.2991 - out_s4_loss: 0.2775 - out_s8_loss: 0.3767
+Epoch 2/20
+166/166 - 85s - 511ms/step - loss: 0.9267 - out_s16_loss: 0.2978 - out_s4_loss: 0.2645 - out_s8_loss: 0.3645
+Epoch 3/20
+166/166 - 85s - 510ms/step - loss: 0.9270 - out_s16_loss: 0.3012 - out_s4_loss: 0.2594 - out_s8_loss: 0.3664
+Epoch 4/20
+166/166 - 85s - 510ms/step - loss: 0.9328 - out_s16_loss: 0.2992 - out_s4_loss: 0.2643 - out_s8_loss: 0.3693
+Epoch 5/20
+  epoch 5: loss 0.9408  val mAP50 0.9662  (best 0.9662)
+  epoch 5: mAP50 val ảnh ngoài 0.7828
+166/166 - 91s - 549ms/step - loss: 0.9408 - out_s16_loss: 0.2984 - out_s4_loss: 0.2708 - out_s8_loss: 0.3716
+Epoch 6/20
+166/166 - 84s - 506ms/step - loss: 0.9386 - out_s16_loss: 0.2991 - out_s4_loss: 0.2697 - out_s8_loss: 0.3699
+Epoch 7/20
+166/166 - 84s - 504ms/step - loss: 0.9333 - out_s16_loss: 0.2983 - out_s4_loss: 0.2640 - out_s8_loss: 0.3710
+Epoch 8/20
+166/166 - 82s - 493ms/step - loss: 0.9354 - out_s16_loss: 0.3002 - out_s4_loss: 0.2668 - out_s8_loss: 0.3684
+Epoch 9/20

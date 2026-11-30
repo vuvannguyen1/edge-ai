@@ -1,0 +1,57 @@
+{
+ "tflite": "runs/v14_real/det_int8.tflite",
+ "data": [
+  "external/edgeai_v14/valid"
+ ],
+ "n_images": 297,
+ "criterion": "dem dung theo lop, hoa -> F1 IoU0.5",
+ "thresholds": {
+  "bottle": 0.5,
+  "cup": 0.5,
+  "phone": 0.5,
+  "book": 0.5,
+  "mouse": 0.5,
+  "box": 0.5,
+  "toy_car": 0.5
+ },
+ "cv_folds": 5,
+ "cv_count_acc_cell": {
+  "global_0.35": 0.7426647426647426,
+  "per_class": 0.7392977392977393
+ },
+ "cv_count_acc_all_classes": {
+  "global_0.35": 0.19528619528619529,
+  "per_class": 0.18855218855218855
+ },
+ "cv_count_acc_by_class": {
+  "bottle": {
+   "global_0.35": 0.8282828282828283,
+   "per_class": 0.8249158249158249
+  },
+  "cup": {
+   "global_0.35": 0.8619528619528619,
+   "per_class": 0.8821548821548821
+  },
+  "phone": {
+   "global_0.35": 0.7811447811447811,
+   "per_class": 0.7845117845117845
+  },
+  "book": {
+   "global_0.35": 0.6195286195286195,
+   "per_class": 0.5959595959595959
+  },
+  "mouse": {
+   "global_0.35": 0.7744107744107744,
+   "per_class": 0.7845117845117845
+  },
+  "box": {
+   "global_0.35": 0.6363636363636364,
+   "per_class": 0.5993265993265994
+  },
+  "toy_car": {
+   "global_0.35": 0.696969696969697,
+   "per_class": 0.7037037037037037
+  }
+ },
+ "note": "28/11/2026: dat tay 0,5 moi lop theo yeu cau (ban cu chon tren v14: class_thresh_v14_cu.json)"
+}

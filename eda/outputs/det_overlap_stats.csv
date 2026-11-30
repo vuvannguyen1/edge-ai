@@ -1,0 +1,10 @@
+chỉ số,giá trị
+số cặp box trong cùng ảnh,"125,990"
+% cặp có giao nhau (IoU > 0),11.82
+% cặp có IoU > 0.3,0.371
+% cặp có IoU > 0.5,0.093
+% box chạm ít nhất 1 box khác (IoU > 0),55.51
+% box có IoU > 0.3 với ít nhất 1 box khác,2.40
+% box bị 1 box khác phủ > 50% diện tích,5.91
+% ảnh có ít nhất 1 cặp IoU > 0.3,7.40
+IoU lớn nhất giữa 2 box,0.902

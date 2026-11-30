@@ -1,0 +1,29 @@
+{
+ "imgsz": 160,
+ "params": 194008,
+ "tflite_kb": 303.078125,
+ "ops": [
+  "ADD",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "RESIZE_NEAREST_NEIGHBOR"
+ ],
+ "val_map50_float": 0.09017596022548532,
+ "teacher": "runs/teacher/best.keras",
+ "kd_weight": 0.0,
+ "train_backend": "torch",
+ "batch": 16,
+ "lr": 0.002,
+ "epochs_planned": 120,
+ "epochs_run": 10,
+ "val_map50_int8": 0.036825495803529326,
+ "ap_int8": [
+  0.0072,
+  0.0298,
+  0.0836,
+  0.0632,
+  0.0276,
+  0.0312,
+  0.0151
+ ]
+}
